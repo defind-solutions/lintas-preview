@@ -9,6 +9,7 @@
     <meta name="apple-mobile-web-app-title" content="Lintas">
     <meta name="theme-color" content="#060b16">
     <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="v2.css">
     <title>Lintas</title>
     <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
     <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
@@ -964,6 +965,25 @@
                         Enable
                     </button>
                 </div>
+
+                <!-- LINTAS V2 EDITORIAL JOURNEY OVERVIEW -->
+                <section id="v2JourneyOverview" class="v2-journey v2-journey-empty" aria-live="polite">
+                    <div class="v2-journey-top">
+                        <span class="v2-eyebrow">Your journey, in focus</span>
+                        <span class="v2-live">Travel overview</span>
+                    </div>
+                    <h1 id="v2JourneyTitle" class="v2-journey-title">Where to next?</h1>
+                    <p id="v2JourneySub" class="v2-journey-sub">Your next journey starts here. Bring your travel plans, passes and essentials together.</p>
+                    <div class="v2-route" aria-label="Journey route">
+                        <div class="v2-route-node"><span id="v2RouteOrigin" class="v2-route-code">BWN</span><span class="v2-route-caption">Brunei</span></div>
+                        <div class="v2-route-line"><span></span></div>
+                        <div class="v2-route-node" style="text-align:right"><span id="v2RouteDestination" class="v2-route-code">— — —</span><span id="v2RouteCaption" class="v2-route-caption">Destination awaits</span></div>
+                    </div>
+                    <div class="v2-journey-bottom">
+                        <span id="v2JourneyMeta" class="v2-journey-meta">Plan a trip • Keep every pass close</span>
+                        <button id="v2JourneyAction" type="button" class="v2-journey-cta">Create a journey ↗</button>
+                    </div>
+                </section>
 
                 <!-- TOP ROW: MODE-AWARE TRAVEL PASS SPOTLIGHT + ANIMATED TRAVEL PERKS -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 items-stretch">
@@ -4975,6 +4995,45 @@
             });
         }
 
+        function renderV2JourneyOverview(enrichedTrips = []) {
+            const section = document.getElementById('v2JourneyOverview');
+            if (!section) return;
+            const candidates = enrichedTrips
+                .filter((item) => item && item.trip && item.timeline &&
+                    (item.timeline.category === 'active' || item.timeline.category === 'upcoming'))
+                .sort((a, b) => a.timeline.sortKey - b.timeline.sortKey);
+            const next = candidates[0];
+            const title = document.getElementById('v2JourneyTitle');
+            const sub = document.getElementById('v2JourneySub');
+            const destination = document.getElementById('v2RouteDestination');
+            const caption = document.getElementById('v2RouteCaption');
+            const meta = document.getElementById('v2JourneyMeta');
+            const action = document.getElementById('v2JourneyAction');
+            section.classList.toggle('v2-journey-empty', !next);
+            if (!next) {
+                title.textContent = 'Where to next?';
+                sub.textContent = 'Your next journey starts here. Bring your travel plans, passes and essentials together.';
+                destination.textContent = '— — —';
+                caption.textContent = 'Destination awaits';
+                meta.textContent = 'Plan a trip • Keep every pass close';
+                action.textContent = 'Create a journey ↗';
+                action.onclick = () => document.getElementById('addTripBtn')?.click();
+                return;
+            }
+            const trip = next.trip;
+            const timeline = next.timeline;
+            const city = (trip.location || trip.name || 'Your destination').split(',')[0].trim();
+            title.textContent = timeline.category === 'active' ? 'Your journey is underway' : city;
+            sub.textContent = timeline.category === 'active'
+                ? 'Your travel essentials and destination tools are ready in one place.'
+                : 'Your next destination is taking shape. Keep your plans and travel documents together.';
+            destination.textContent = city.length > 11 ? city.slice(0, 10) + '…' : city.toUpperCase();
+            caption.textContent = trip.location || 'Destination';
+            meta.textContent = [timeline.statusLabel, timeline.dateRange].filter(Boolean).join(' • ') || 'Open your journey';
+            action.textContent = 'Open journey ↗';
+            action.onclick = () => openTrip(trip);
+        }
+
         async function loadTrips() {
             if (isLoadingTrips) return;
             const activeUser = currentUser || auth.currentUser;
@@ -5002,6 +5061,7 @@
                 spotlightSlot.innerHTML = '';
 
                 if (trips.length === 0) {
+                    renderV2JourneyOverview([]);
                     nextUpcomingDestination = '';
                     spotlightSection.classList.add('hide');
                     document.getElementById('emptyTripsState').classList.remove('hide');
@@ -5013,6 +5073,7 @@
                     trip,
                     timeline: getTripTimeline(trip)
                 }));
+                renderV2JourneyOverview(enriched);
 
                 const upcomingOrActive = enriched
                     .filter((item) => item.timeline.category === 'active' || item.timeline.category === 'upcoming')
