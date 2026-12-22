@@ -45,3 +45,52 @@
  .v2-route { margin:21px 0 17px; }
 }
 @media(prefers-reduced-motion:reduce) { .v2-journey-cta { transition:none; } }
+
+
+/* LINTAS V2.1 — compact journey command centre */
+#appScreen .app-shell > div:first-child { min-width:0; }
+#v2JourneyOverview.v2-journey {
+  min-height:0; height:auto; margin:0 0 12px; padding:16px 17px 14px;
+  border-radius:22px;
+  background:
+    linear-gradient(112deg,rgba(7,25,39,.94),rgba(7,65,74,.78)),
+    radial-gradient(circle at 86% 18%,rgba(54,190,203,.22),transparent 42%);
+}
+#v2JourneyOverview .v2-journey-title { margin:9px 0 3px; font-size:clamp(23px,6vw,30px); line-height:1.02; }
+#v2JourneyOverview .v2-journey-sub { max-width:34em; font-size:11px; line-height:1.4; }
+#v2JourneyOverview .v2-route { margin:11px 0 10px; gap:9px; }
+#v2JourneyOverview .v2-route-code { font-size:17px; }
+#v2JourneyOverview .v2-route-caption { margin-top:2px; font-size:9px; }
+#v2JourneyOverview .v2-journey-bottom { padding-top:9px; gap:8px; }
+#v2JourneyOverview .v2-journey-meta { font-size:10px; }
+#v2JourneyOverview .v2-journey-cta { padding:7px 11px; font-size:10px; }
+#spotlightSection, #adBannerOuter { min-width:0; }
+#spotlightSection .boarding-pass-hero {
+  min-height:0; padding:12px !important; border-radius:18px !important;
+}
+#spotlightSection .boarding-pass-hero h3 { font-size:13px !important; }
+#spotlightSection .boarding-pass-hero .ticket-divider { margin:7px 0; }
+#spotlightSection .boarding-pass-hero .mt-3 { margin-top:7px; }
+#spotlightSection .boarding-pass-hero .pt-3 { padding-top:7px; }
+#spotlightSection .boarding-pass-hero .text-base { font-size:13px; }
+#spotlightSection .boarding-pass-hero .rounded-2xl { border-radius:12px; }
+#tripsContainer { gap:8px !important; }
+#tripsContainer .trip-swipe-wrap { min-height:0; border-radius:15px; }
+#tripsContainer .trip-swipe-fg { padding:10px 12px !important; gap:5px !important; border-radius:15px; }
+#tripsContainer .trip-swipe-fg h3 { font-size:13px !important; }
+#tripsContainer .trip-swipe-fg p { font-size:10px !important; }
+#tripsContainer .trip-swipe-fg > div:last-child { padding-top:6px; font-size:9px !important; }
+#emptyTripsState { padding:20px 16px !important; border-radius:18px !important; }
+@media(max-width:640px) {
+  #appScreen .grid.grid-cols-1.md\\:grid-cols-2 { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:9px; margin-bottom:13px; }
+  #spotlightSection .boarding-pass-hero { height:100%; }
+  #spotlightSection .boarding-pass-hero .text-xs { font-size:9px; }
+  #appScreen .app-shell { padding:12px 12px 100px !important; }
+  #appScreen h2.text-xl { font-size:17px; }
+  #appScreen .trip-filter-btn { padding:5px 9px !important; font-size:10px !important; }
+  #appScreen footer { margin-top:16px; padding-top:10px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #spotlightSection .boarding-pass-hero { transition:transform .22s ease, border-color .22s ease; }
+  #spotlightSection .boarding-pass-hero:active { transform:scale(.985); }
+}
