@@ -5183,7 +5183,14 @@
                         }
                         return true;
                     })
-                    .sort((a, b) => (b.trip.createdAt || 0) - (a.trip.createdAt || 0));
+                    .sort((a, b) => {
+                        const priority = { upcoming: 0, active: 1, past: 2 };
+                        const pa = priority[a.timeline.category] ?? 3;
+                        const pb = priority[b.timeline.category] ?? 3;
+                        if (pa !== pb) return pa - pb;
+                        if (pa < 2) return a.timeline.sortKey - b.timeline.sortKey;
+                        return (b.trip.createdAt || 0) - (a.trip.createdAt || 0);
+                    });
 
                 if (filtered.length === 0) {
                     document.getElementById('emptyTripsState').classList.remove('hide');
