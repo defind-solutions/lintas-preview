@@ -48,7 +48,7 @@
 
 
 /* LINTAS V2.1 — compact journey command centre */
-#appScreen .app-shell > div:first-child { min-width:0; }
+#dashboardScreen .app-shell > div:first-child { min-width:0; }
 #v2JourneyOverview.v2-journey {
   min-height:0; height:auto; margin:0 0 12px; padding:16px 17px 14px;
   border-radius:22px;
@@ -82,13 +82,13 @@
 #tripsContainer .trip-swipe-fg > div:last-child { padding-top:6px; font-size:9px !important; }
 #emptyTripsState { padding:20px 16px !important; border-radius:18px !important; }
 @media(max-width:640px) {
-  #appScreen .grid.grid-cols-1.md\\:grid-cols-2 { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:9px; margin-bottom:13px; }
+  #dashboardScreen .grid.grid-cols-1.md\\:grid-cols-2 { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:9px; margin-bottom:13px; }
   #spotlightSection .boarding-pass-hero { height:100%; }
   #spotlightSection .boarding-pass-hero .text-xs { font-size:9px; }
-  #appScreen .app-shell { padding:12px 12px 100px !important; }
-  #appScreen h2.text-xl { font-size:17px; }
-  #appScreen .trip-filter-btn { padding:5px 9px !important; font-size:10px !important; }
-  #appScreen footer { margin-top:16px; padding-top:10px; }
+  #dashboardScreen .app-shell { padding:12px 12px 100px !important; }
+  #dashboardScreen h2.text-xl { font-size:17px; }
+  #dashboardScreen .trip-filter-btn { padding:5px 9px !important; font-size:10px !important; }
+  #dashboardScreen footer { margin-top:16px; padding-top:10px; }
 }
 @media(prefers-reduced-motion:no-preference) {
   #spotlightSection .boarding-pass-hero { transition:transform .22s ease, border-color .22s ease; }
